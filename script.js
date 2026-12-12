@@ -51,19 +51,32 @@ function syncMusicState(playing) {
 }
 
 function startMusicFromUserGesture() {
-  // Call play() directly inside the click handler so mobile browsers
-  // recognize this as a user-initiated playback request.
+  // Keep play() in the original tap/click call stack for mobile autoplay policies.
+  audio.muted = false;
+  audio.volume = 0.85;
   const playback = audio.play();
+
   if (playback && typeof playback.then === "function") {
-    playback.then(() => syncMusicState(true)).catch(error => {
+    playback.then(() => {
+      syncMusicState(true);
+      musicLabel.textContent = "music on";
+    }).catch(error => {
       syncMusicState(false);
-      musicLabel.textContent = "tap to retry";
-      console.warn("Audio playback was blocked by the browser.", error);
+      musicLabel.textContent = error && error.name === "NotAllowedError"
+        ? "tap music to play"
+        : "music unavailable";
+      console.error("Kalin audio playback failed:", error);
     });
-  } else {
-    syncMusicState(true);
   }
 }
+
+audio.addEventListener("playing", () => syncMusicState(true));
+audio.addEventListener("pause", () => syncMusicState(false));
+audio.addEventListener("error", () => {
+  syncMusicState(false);
+  musicLabel.textContent = "audio error";
+  console.error("Kalin audio could not be loaded:", audio.error);
+});
 
 document.getElementById("startButton").addEventListener("click", () => {
   startMusicFromUserGesture();
