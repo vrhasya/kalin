@@ -1,73 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css" />
-    <title>u know who made this</title>
-    <link rel="icon" href="https://i.ibb.co.com/bjmxwPpf/images-3-7.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8e9ed">
+  <meta name="description" content="A little story about Karin, also known as Kalin.">
+  <title>Kalin — A Little Story About Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="background-decor">
-        <img src="kucing.gif" class="flower" style="left: 20%; top: 95%; animation-delay: 5s; width: 130px;">
-        <img src="kucing.gif" class="flower" style="left: 60%; top: 65%; animation-delay: 5s; width: 130px;">
-        <img src="kucing.gif" class="flower" style="right: 20%; top: 35%; animation-delay: 5s; width: 130px;">
-        <img src="kucing.gif" class="flower" style="right: 60%; top: 5%; animation-delay: 5s; width: 130px;">
-        <img src="kupu.png" class="butterfly" style="left: 30%; top: 80%; width: 100px; animation-delay: 1s;">
-        <img src="kupu.png" class="butterfly" style="left: 80%; top: 90%; width: 80px; animation-delay: 5s;">
-    </div>
+  <div class="background-layer" aria-hidden="true"></div>
+  <div class="background-tint" aria-hidden="true"></div>
+  <div class="decor decor-one" aria-hidden="true">✿</div>
+  <div class="decor decor-two" aria-hidden="true">♡</div>
+  <div class="decor decor-three" aria-hidden="true">✧</div>
 
-    <div class="container">
-        <!-- Popup page -->
-        <div id="popup" class="active">
-            <h2 id="popupText">hi strangers semoga km sukaaa yaa <3</h2>
-            <button onclick="nextPopup()">tap !</button>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Kalin home">k<span>.</span></a>
+      <span class="topbar-note">a little story about me</span>
+      <button class="music-button" id="musicButton" type="button" aria-label="Putar musik" aria-pressed="false">
+        <span class="music-icon">♫</span><span id="musicLabel">music off</span>
+      </button>
+    </header>
+
+    <section class="scene active" id="introScene" aria-labelledby="introTitle">
+      <div class="intro-card glass-card">
+        <span class="eyebrow"><span class="eyebrow-line"></span> HELLO, STRANGER</span>
+        <p class="intro-kicker">welcome to my little corner</p>
+        <h1 id="introTitle">Meet <em>Kalin.</em></h1>
+        <p class="intro-copy">Ada sedikit cerita tentang seseorang.<br>Tap tombol di bawah kalau kamu mau kenal.</p>
+        <button class="primary-button" id="startButton" type="button">let's get to know me <span>↗</span></button>
+        <span class="card-footnote">made with a little bit of love ♡</span>
+      </div>
+      <div class="side-note">KARIN · KALIN · 2026</div>
+    </section>
+
+    <section class="scene" id="storyScene" aria-labelledby="storyTitle" hidden>
+      <article class="story-card glass-card">
+        <div class="story-meta"><span>THE LITTLE INTRODUCTION</span><span id="storyCount">01 / 08</span></div>
+        <div class="progress-track"><span id="storyProgress"></span></div>
+        <div class="story-content" aria-live="polite">
+          <span class="story-flower" aria-hidden="true">✿</span>
+          <p class="eyebrow">A LITTLE THING ABOUT ME</p>
+          <h2 id="storyTitle">hai, kenalin...</h2>
+          <p class="story-hint">tap untuk lanjut</p>
         </div>
+        <button class="primary-button story-next" id="nextButton" type="button">lanjut <span>→</span></button>
+      </article>
+      <div class="side-note">A FEW FACTS ABOUT ME</div>
+    </section>
 
-        <!-- Question page -->
-        <div id="questionPage">
-            <h2><b></b>mau liat orang yang aku ceritain tadi ga ? </h2>
-            <div>
-        <button onclick="goToGallery()">mauu</button>
-
-        <button id="noBtn" onclick="moveNoBtn()">gamauu</button>
-            </div>
+    <section class="scene" id="questionScene" aria-labelledby="questionTitle" hidden>
+      <div class="question-card glass-card">
+        <span class="question-heart" aria-hidden="true">♡</span>
+        <p class="eyebrow">ONE LAST QUESTION</p>
+        <h2 id="questionTitle">mau lihat orang yang aku ceritain tadi?</h2>
+        <p class="question-copy">aku punya beberapa foto buat kamu lihat.</p>
+        <div class="answer-row" id="answerArea">
+          <button class="primary-button" id="yesButton" type="button">mauu, lihat! <span>♡</span></button>
+          <button class="secondary-button" id="noButton" type="button">gamauu</button>
         </div>
+      </div>
+      <div class="side-note">THE BEST PART IS NEXT</div>
+    </section>
 
-        <!-- Gallery page -->
-        <div id="galleryPage">
-            <!-- Audio with autoplay and muted -->
-            <audio id="audio" autoplay muted loop>
-                <source src="lagu.mp3" type="audio/mpeg">
-                Your browser does not support the audio element.
-            </audio>
-            <h2><b>ini dia orangnyaaa 😹💖</b></h2>
-            <div class="gallery">
-                <!-- Gambar-gambar foto -->
-                <img src="foto/1.jpg" alt="Foto kamu">
-                <img src="foto/2.jpg" alt="Foto kamu">
-                <img src="foto/3.jpg" alt="Foto kamu">
-                <img src="foto/4.jpg" alt="Foto kamu">
-                <img src="foto/5.jpg" alt="Foto kamu">
-                <img src="foto/6.jpg" alt="Foto kamu">
-            </div>
+    <section class="scene gallery-scene" id="galleryScene" aria-labelledby="galleryTitle" hidden>
+      <div class="gallery-heading">
+        <p class="eyebrow">A FEW MOMENTS</p>
+        <h2 id="galleryTitle">ini dia <em>orangnya.</em></h2>
+        <p>little moments, just being me ♡</p>
+      </div>
+      <div class="gallery-wrap">
+        <button class="gallery-arrow" id="prevPhoto" type="button" aria-label="Foto sebelumnya">‹</button>
+        <div class="gallery" id="gallery" tabindex="0" aria-label="Galeri foto Karin">
+          <figure class="photo-card"><img src="foto/1.jpg" alt="Foto Karin nomor 1" loading="eager"><figcaption>little moment 01</figcaption></figure>
+          <figure class="photo-card"><img src="foto/2.jpg" alt="Foto Karin nomor 2" loading="lazy"><figcaption>little moment 02</figcaption></figure>
+          <figure class="photo-card"><img src="foto/3.jpg" alt="Foto Karin nomor 3" loading="lazy"><figcaption>little moment 03</figcaption></figure>
+          <figure class="photo-card"><img src="foto/4.jpg" alt="Foto Karin nomor 4" loading="lazy"><figcaption>little moment 04</figcaption></figure>
+          <figure class="photo-card"><img src="foto/5.jpg" alt="Foto Karin nomor 5" loading="lazy"><figcaption>little moment 05</figcaption></figure>
+          <figure class="photo-card"><img src="foto/6.jpg" alt="Foto Karin nomor 6" loading="lazy"><figcaption>little moment 06</figcaption></figure>
         </div>
-    </div>
+        <button class="gallery-arrow" id="nextPhoto" type="button" aria-label="Foto berikutnya">›</button>
+      </div>
+      <div class="gallery-footer">
+        <span id="photoCount">01 / 06</span>
+        <div class="gallery-dots" id="galleryDots" aria-label="Pilih foto"></div>
+        <button class="replay-button" id="replayButton" type="button">ulang dari awal ↺</button>
+      </div>
+    </section>
+  </main>
 
-    <!-- Menyertakan file JavaScript -->
-    <script src="script.js"></script>
-
-    <script>
-        // Fungsi untuk memulai audio setelah interaksi pengguna (untuk perangkat mobile)
-        document.addEventListener("click", function () {
-            var audio = document.getElementById('audio');
-            audio.muted = false; // Matikan mute untuk memulai suara setelah klik
-            audio.play();        // Memulai audio
-        });
-    </script>
+  <audio id="audio" src="lagu.mp3" loop preload="none"></audio>
+  <script src="script.js" defer></script>
 </body>
-
 </html>
