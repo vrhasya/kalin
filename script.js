@@ -43,7 +43,30 @@ function renderStory() {
   nextButton.innerHTML = storyIndex === stories.length - 1 ? 'selesai <span>♡</span>' : 'lanjut <span>→</span>';
 }
 
+function syncMusicState(playing) {
+  musicPlaying = playing;
+  musicButton.setAttribute("aria-pressed", String(playing));
+  musicButton.setAttribute("aria-label", playing ? "Matikan musik" : "Putar musik");
+  musicLabel.textContent = playing ? "music on" : "music off";
+}
+
+function startMusicFromUserGesture() {
+  // Call play() directly inside the click handler so mobile browsers
+  // recognize this as a user-initiated playback request.
+  const playback = audio.play();
+  if (playback && typeof playback.then === "function") {
+    playback.then(() => syncMusicState(true)).catch(error => {
+      syncMusicState(false);
+      musicLabel.textContent = "tap to retry";
+      console.warn("Audio playback was blocked by the browser.", error);
+    });
+  } else {
+    syncMusicState(true);
+  }
+}
+
 document.getElementById("startButton").addEventListener("click", () => {
+  startMusicFromUserGesture();
   storyIndex = 0;
   renderStory();
   showScene("story");
@@ -114,22 +137,13 @@ gallery.addEventListener("keydown", event => {
 renderDots();
 updateGalleryState();
 
-musicButton.addEventListener("click", async () => {
-  try {
-    if (musicPlaying) {
-      audio.pause();
-      musicPlaying = false;
-    } else {
-      await audio.play();
-      musicPlaying = true;
-    }
-    musicButton.setAttribute("aria-pressed", String(musicPlaying));
-    musicButton.setAttribute("aria-label", musicPlaying ? "Matikan musik" : "Putar musik");
-    musicLabel.textContent = musicPlaying ? "music on" : "music off";
-  } catch (error) {
-    musicLabel.textContent = "tap to retry";
-    console.warn("Audio playback was blocked by the browser.", error);
+musicButton.addEventListener("click", () => {
+  if (musicPlaying) {
+    audio.pause();
+    syncMusicState(false);
+    return;
   }
+  startMusicFromUserGesture();
 });
 
 document.getElementById("replayButton").addEventListener("click", () => {
